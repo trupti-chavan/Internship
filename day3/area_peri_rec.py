@@ -1,0 +1,5 @@
+length= int(input("Enter length: "))
+breadth=int(input("Enter breadth: "))
+print(f"length= {length} , breadth= {breadth}")
+print(f"Area of rect= {length * breadth}")
+print(f"perimeter of rect= {2* (length + breadth)}")
