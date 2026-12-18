@@ -2,6 +2,7 @@ def odd():
     list1= []
     n=int(input("Enter how many elements in the list: "))
     for i in range(n):
+        
         num=int(input("Enter the no in list: "))
         list1.append(num)
     print(f"List= {list1}")
