@@ -9,7 +9,7 @@ class Circle:
         self.r=float(input("Enter radius: "))
 
     def cal_area(self):
-        return 2*3.14*self.r
+        return 3.14*self.r*self.r
 
 c1=Circle()
 c1.input_details()
