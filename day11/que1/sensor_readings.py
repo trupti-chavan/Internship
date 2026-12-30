@@ -8,12 +8,7 @@ def home():
 
 @server.route('/sensor/', methods=['GET', 'POST', 'PUT', 'DELETE'])
 def sensor_data():
-    if request.method=='GET':
-        query="select * from sensor_data"
-        data=execute_select(query)
-        extra_msg=f"{data}"
-
-    elif request.method=='POST':
+    if request.method=='POST':
         id=request.get_json().get('id')
         temperature=request.get_json().get('temperature')
         humidity=request.get_json().get('humidity')
@@ -34,6 +29,15 @@ def sensor_data():
         query=f"delete from sensor_data where id={id}"
         query=execute_query(query)
         extra_msg="Sensor Data deleted successfully..!"
+
+    elif request.method=='GET':
+        thr=request.args.get('thr',type=float)
+        if thr is not None:
+            query=f"select * from sensor_data where temperature<{thr}"
+        else:
+            query="select * from sensor_data"
+        data=execute_select(query)
+        extra_msg=f"{data}"
 
     custom_response={
         "response code": 200,
