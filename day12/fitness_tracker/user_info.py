@@ -41,8 +41,9 @@ def all():
 @server.route('/info', methods=['GET'])
 def info():
     id = request.args.get('id')
-
-    query = f"SELECT * FROM user_info WHERE id={int(id)}"
+    if id is None:
+        return jsonify({"error": "Missing 'id' parameter"})
+    query = f"SELECT * FROM user_info WHERE id='{id}'"
     data = execute_select_query(query)
 
     send_mqtt("INFO", "SUCCESS")

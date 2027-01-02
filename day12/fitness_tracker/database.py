@@ -10,19 +10,19 @@ def get_connection():
     )
     return connection
 
-def execute_select_query(query):
+def execute_select_query(query, params=None):
     connection = get_connection()
     cursor = connection.cursor()
-    cursor.execute(query)
+    cursor.execute(query, params or())
     data = cursor.fetchall()
     cursor.close()
     connection.close()
     return data
 
-def execute_query(query):
+def execute_query(query, params=None):
     connection = get_connection()
     cursor = connection.cursor()
-    cursor.execute(query)
+    cursor.execute(query, params or())
     connection.commit()
     cursor.close()
     connection.close()
